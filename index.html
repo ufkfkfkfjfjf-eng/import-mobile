@@ -1,0 +1,73 @@
+index.html
+  
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Import Mobile</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #121212;
+      color: #ffffff;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: #1e1e1e;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .price {
+      color: #4caf50;
+      margin: 6px 0 10px;
+    }
+    button {
+      background: #2481cc;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Import Mobile — Katalog</h1>
+
+  <div class="card">
+    <div class="title">iPhone 15 128GB</div>
+    <div class="price">$799</div>
+    <button onclick="buy('iPhone 15 128GB ($799)')">Buyurtma berish</button>
+  </div>
+
+  <div class="card">
+    <div class="title">Samsung Galaxy S24 256GB</div>
+    <div class="price">$749</div>
+    <button onclick="buy('Samsung Galaxy S24 256GB ($749)')">Buyurtma berish</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function buy(item) {
+      tg.sendData(JSON.stringify({ product: item }));
+      tg.close();
+    }
+  </script>
+</body>
+</html>
+  
